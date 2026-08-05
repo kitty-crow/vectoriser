@@ -255,7 +255,7 @@ drop.addEventListener("drop", event => {
   drop.classList.remove("drop--over");
   add([...(event.dataTransfer?.files ?? [])]);
 });
-addEventListener("paste", event => {
+document.addEventListener("paste", event => {
   const pasted = [...(event.clipboardData?.files ?? [])];
   if (pasted.length > 0) add(pasted);
 });
