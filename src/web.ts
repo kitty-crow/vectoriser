@@ -56,7 +56,8 @@ const save = (name: string, blob: Blob): void => {
 const option = (): Options => ({
   colours: Number(get<HTMLInputElement>("colours").value),
   alphaLevels: Number(get<HTMLInputElement>("alpha").value),
-  alphaThreshold: Number(get<HTMLInputElement>("threshold").value)
+  alphaThreshold: Number(get<HTMLInputElement>("threshold").value),
+  crop: get<HTMLInputElement>("crop").checked
 });
 
 const decode = async (file: File): Promise<{ readonly width: number; readonly height: number; readonly data: Uint8Array }> => {
@@ -187,7 +188,7 @@ const card = (item: Item): HTMLElement => {
   if (item.result) {
     const result = item.result;
     const info = document.createElement("small");
-    info.textContent = `${result.colours} colours · ${result.paths} paths · ${bytes(new Blob([result.svg]).size)}`;
+    info.textContent = `${result.width} × ${result.height} · ${result.colours} colours · ${result.paths} paths · ${bytes(new Blob([result.svg]).size)}`;
     body.append(info);
     actions.append(button("Download", "button button--small button--primary", () => {
       save(svgName(item.file), new Blob([result.svg], { type: "image/svg+xml" }));

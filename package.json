@@ -1,6 +1,6 @@
 {
   "name": "@kitty-crow/vectoriser",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Gapless PNG to path-only SVG vectorisation for Bun and the browser.",
   "type": "module",
   "license": "MIT",
@@ -19,12 +19,14 @@
   "files": [
     "dist",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "version.json"
   ],
   "scripts": {
     "clean": "rm -rf dist site",
     "build": "bun run clean && bun src/build.ts && bunx tsc --emitDeclarationOnly",
-    "check": "bunx tsc --noEmit && bun test",
+    "version:check": "bun src/version.ts check",
+    "check": "bun run version:check && bunx tsc --noEmit && bun test",
     "test": "bun test",
     "cli": "bun src/cli.ts",
     "site:build": "bun run clean && bun src/build.ts",

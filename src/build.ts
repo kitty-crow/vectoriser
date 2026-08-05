@@ -13,6 +13,7 @@ await rm(site, { recursive: true, force: true });
 await mkdir(dist, { recursive: true });
 await mkdir(assets, { recursive: true });
 await cp(web, site, { recursive: true });
+await cp(join(root, "version.json"), join(site, "version.json"));
 
 const lib = await Bun.build({
   entrypoints: [join(src, "index.ts")],
@@ -41,7 +42,8 @@ const app = await Bun.build({
     join(src, "web.ts"),
     join(src, "worker.ts"),
     join(src, "theme.ts"),
-    join(src, "readme.ts")
+    join(src, "readme.ts"),
+    join(src, "ver.ts")
   ],
   outdir: assets,
   target: "browser",

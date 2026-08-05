@@ -24,6 +24,7 @@ The Pages app supports:
 - single and batch PNG input
 - file selection, drag and drop, clipboard images and direct URLs
 - immediate thumbnails, names, dimensions and sizes
+- transparent-margin cropping
 - per-file SVG downloads
 - uncompressed ZIP batch export
 - local browser processing
@@ -60,6 +61,8 @@ Options:
 --colours <n>         Palette size, 2-512
 --alpha-levels <n>    Opacity levels, 1-256
 --threshold <n>       Transparent alpha threshold, 0-254
+--crop                Crop transparent margins (default)
+--no-crop             Retain the source viewport
 --sample-limit <n>    Maximum palette training pixels
 --iterations <n>      Palette refinement passes, 1-100
 --seed <n>            Deterministic seed
@@ -72,7 +75,7 @@ import { vectorise } from "@kitty-crow/vectoriser";
 
 const result = vectorise(
   { width, height, data: rgba },
-  { colours: 128, alphaLevels: 16 }
+  { colours: 128, alphaLevels: 16, crop: true }
 );
 
 console.log(result.svg);
@@ -82,9 +85,19 @@ console.log(result.svg);
 
 ## Output
 
-Vectoriser quantises colour and alpha, labels every visible pixel, merges matching horizontal runs vertically, and writes each label as an SVG path. It does not discard small visible regions, so the path field remains gapless at source-pixel resolution.
+Vectoriser crops transparent margins by default, quantises colour and alpha, labels every visible pixel, merges matching horizontal runs vertically, and writes each label as an SVG path. It does not discard small visible regions, so the path field remains gapless at source-pixel resolution.
 
 The result is a pixel-derived vector reconstruction. It is not a semantic redraw into a small number of Bézier shapes. Photographs and large images can produce large SVG files.
+
+## Versioning
+
+`package.json` and `version.json` must contain the same semantic version. The site footer reads `version.json` at runtime.
+
+Run the **Chore version** workflow to increment patch, minor or major. The workflow checks, builds, commits, tags and deploys the selected version.
+
+```bash
+bun src/version.ts check
+```
 
 ## Project layout
 

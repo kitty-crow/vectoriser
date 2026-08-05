@@ -18,6 +18,8 @@ Options:
   --colours <n>         Palette size, 2-512
   --alpha-levels <n>    Opacity levels, 1-256
   --threshold <n>       Transparent alpha threshold, 0-254
+  --crop                Crop transparent margins (default)
+  --no-crop             Retain the source viewport
   --sample-limit <n>    Maximum palette training pixels
   --iterations <n>      Palette refinement passes, 1-100
   --seed <n>            Deterministic seed
@@ -62,6 +64,14 @@ const parse = (argv: string[]): Args => {
     if (!arg) continue;
     if (!arg.startsWith("-")) {
       inputs.push(arg);
+      continue;
+    }
+    if (arg === "--crop") {
+      options.crop = true;
+      continue;
+    }
+    if (arg === "--no-crop") {
+      options.crop = false;
       continue;
     }
 
@@ -109,7 +119,7 @@ for (const input of cfg.inputs) {
 
   if (cfg.output || cfg.outDir || !cfg.zip) {
     await Bun.write(target, result.svg);
-    console.log(`${target}: ${result.colours} colours, ${result.paths} paths, ${result.rectangles} rectangles`);
+    console.log(`${target}: ${result.width} × ${result.height}, ${result.colours} colours, ${result.paths} paths, ${result.rectangles} rectangles`);
   }
   archived.push({ name, data: new TextEncoder().encode(result.svg) });
 }
