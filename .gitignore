@@ -1,5 +1,6 @@
 node_modules/
 dist/
 site/
-coverage/
+*.svg
+*.zip
 .DS_Store

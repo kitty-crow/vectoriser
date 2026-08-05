@@ -1,19 +1,20 @@
 # API
 
 ```ts
-import { vectorise } from "@kitty-crow/vectoriser";
-const result = vectorise({ width, height, data }, { colours: 128, alphaLevels: 16 });
+vectorise(pixels, options?)
 ```
 
-`data` must contain exactly `width × height × 4` RGBA bytes.
+`pixels` contains `width`, `height` and 8-bit RGBA `data`.
 
-| Option | Default | Range | Purpose |
-| --- | ---: | ---: | --- |
-| `colours` | 128 | 2–512 | Maximum RGB palette size |
-| `alphaLevels` | 16 | 1–256 | Quantised opacity levels |
-| `alphaThreshold` | 1 | 0–254 | Pixels at or below this alpha are transparent |
-| `sampleLimit` | 100000 | 1000–1000000 | Pixels used to train the palette |
-| `iterations` | 18 | 1–100 | K-means refinement passes |
-| `seed` | 42 | 0–2147483647 | Deterministic palette seed |
-| `title` | Vectorised image | text | SVG title |
-| `precision` | 4 | 0–6 | Opacity decimal places |
+Options:
+
+- `colours`: requested RGB palette size, 2-512
+- `alphaLevels`: opacity levels, 1-256
+- `alphaThreshold`: alpha values at or below this value are transparent
+- `sampleLimit`: maximum pixels used to train the palette
+- `iterations`: palette refinement passes
+- `seed`: deterministic sampling seed
+- `title`: SVG title
+- `precision`: opacity decimal places
+
+The result contains the SVG string and output metrics.
