@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="description" content="Convert PNG images into path-only SVG files in your browser.">
+  <meta name="theme-color" content="#f5f6fb">
+  <title>Vectoriser</title>
+  <script src="./assets/boot.js"></script>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./assets/theme.js"></script>
+  <script type="module" src="./assets/web.js"></script>
+</head>
+<body>
+  <a class="skip" href="#work">Skip to vectoriser</a>
+  <header class="header">
+    <div class="header__inner">
+      <a class="brand" href="./" aria-label="Vectoriser home"><img src="./logo.svg" alt=""><span>Vectoriser</span></a>
+      <nav class="nav" aria-label="Primary navigation"><a href="./" aria-current="page">Vectorise</a><a href="./about/">About</a><a href="./readme/">README</a><a href="https://github.com/kitty-crow/vectoriser">GitHub</a></nav>
+      <button class="theme" type="button" data-theme-toggle aria-pressed="false"><span class="theme__track" aria-hidden="true"><span class="theme__thumb"></span></span><span data-theme-label aria-hidden="true">☀️</span></button>
+    </div>
+  </header>
+  <main id="work" class="main">
+    <section class="intro"><div><p class="eyebrow">PNG → SVG</p><h1>Vectorise PNG files.</h1><p>Path-only SVG. Local processing. Single files or batches.</p></div></section>
+    <div class="steps">
+      <section class="panel step" aria-labelledby="add-title">
+        <header class="step__head"><span>1</span><div><h2 id="add-title">Add PNG files</h2><p id="file-count">No files selected</p></div></header>
+        <button id="drop" class="drop" type="button"><img src="./logo.svg" alt=""><strong id="drop-text">Drop PNG files here</strong><span>or choose files</span></button>
+        <input id="files" type="file" accept="image/png,.png" multiple hidden>
+        <div class="url"><input id="url" type="url" placeholder="Paste a direct PNG URL" aria-label="PNG URL"><button id="fetch" class="button button--quiet" type="button">Add URL</button></div>
+        <p id="url-error" class="error" role="alert"></p>
+        <div id="queue" class="queue" hidden></div>
+      </section>
+      <section class="panel step" aria-labelledby="vectorise-title">
+        <header class="step__head"><span>2</span><div><h2 id="vectorise-title">Vectorise</h2><p>Balanced defaults.</p></div></header>
+        <div class="controls">
+          <label>Colours<input id="colours" type="number" min="2" max="512" value="128"></label>
+          <label>Alpha levels<input id="alpha" type="number" min="1" max="256" value="16"></label>
+          <label>Alpha threshold<input id="threshold" type="number" min="0" max="254" value="1"></label>
+        </div>
+        <div class="actions"><button id="clear" class="button button--quiet" type="button">Clear</button><button id="run" class="button button--primary" type="button">Vectorise</button><button id="zip" class="button button--secondary" type="button">Download ZIP</button></div>
+      </section>
+    </div>
+  </main>
+  <footer class="footer"><span>MIT · <a href="https://kittycrow.dev">Kitty Crow</a></span><span class="footer__links"><a href="./about/">About</a> · <a href="./readme/">README</a> · <a href="https://github.com/kitty-crow/vectoriser">GitHub</a></span></footer>
+</body>
+</html>

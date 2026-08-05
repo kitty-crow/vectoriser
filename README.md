@@ -1,69 +1,114 @@
 # Vectoriser
 
-Gapless PNG to SVG vectorisation for Bun and the browser.
+Strict TypeScript PNG-to-SVG vectorisation for Bun and the browser. Output is made from SVG paths and never embeds the source raster.
 
-Vectoriser preserves transparency, covers every visible source pixel and never embeds the PNG inside the SVG. The same strict TypeScript core powers the package, CLI and GitHub Pages app.
+## Install
 
-## Browser
-
-Open the [Vectoriser app](https://kitty-crow.github.io/vectoriser/).
-
-The app accepts one or many PNG files by picker or drag and drop. A direct PNG URL can also be processed. Every image is vectorised locally in the browser and can be downloaded separately or packaged in an uncompressed ZIP.
-
-## CLI
-
-```sh
-bunx @kitty-crow/vectoriser input.png output.svg
-```
-
-```sh
-vectoriser input.png output.svg --colours 192 --alpha-levels 32
-```
-
-See [CLI options](docs/cli.md).
-
-## Library
-
-```ts
-import { vectorise } from "@kitty-crow/vectoriser";
-
-const result = vectorise({ width, height, data }, {
-  colours: 128,
-  alphaLevels: 16
-});
-
-await Bun.write("output.svg", result.svg);
-```
-
-`data` is an RGBA byte array. See the [API reference](docs/api.md).
-
-## Output
-
-- Real SVG paths
-- Transparent output
-- Deterministic results
-- No `<image>` element
-- No base64 or raster data URI
-- One shared implementation for Bun and the browser
-
-The result is a pixel-derived vector reconstruction, not a semantic Bézier redraw. Complex photographs and very large images can create large SVG files. See [Design](docs/design.md).
-
-## Development
-
-Requires Bun 1.2 or newer.
-
-```sh
+```bash
 bun install
 bun run check
 bun run build
 ```
 
-`bun run build:web` creates `site/`, the exact static build deployed to GitHub Pages.
+## Browser
 
-## Attribution
+```bash
+bun run site:build
+bun run site:dev
+```
 
-Kitty Crow, https://kittycrow.dev
+Open `http://localhost:4173`.
+
+The Pages app supports:
+
+- single and batch PNG input
+- file selection, drag and drop, clipboard images and direct URLs
+- immediate thumbnails, names, dimensions and sizes
+- per-file SVG downloads
+- uncompressed ZIP batch export
+- local browser processing
+- operating-system theme detection with a saved override
+
+Authored browser logic lives in `src/`. `src/build.ts` generates the JavaScript in `site/assets`; generated files are not committed.
+
+## CLI
+
+One file:
+
+```bash
+bun run cli -- image.png -o image.svg
+```
+
+Batch output:
+
+```bash
+bun run cli -- one.png two.png --out-dir output
+```
+
+Batch output and an uncompressed ZIP:
+
+```bash
+bun run cli -- one.png two.png --out-dir output --zip output/vectorised.zip
+```
+
+Options:
+
+```text
+-o, --output <path>   Output path for one input
+--out-dir <dir>       Output directory for one or more inputs
+--zip <path>          Store SVG files in an uncompressed ZIP
+--colours <n>         Palette size, 2-512
+--alpha-levels <n>    Opacity levels, 1-256
+--threshold <n>       Transparent alpha threshold, 0-254
+--sample-limit <n>    Maximum palette training pixels
+--iterations <n>      Palette refinement passes, 1-100
+--seed <n>            Deterministic seed
+```
+
+## API
+
+```ts
+import { vectorise } from "@kitty-crow/vectoriser";
+
+const result = vectorise(
+  { width, height, data: rgba },
+  { colours: 128, alphaLevels: 16 }
+);
+
+console.log(result.svg);
+```
+
+`data` must contain one 8-bit RGBA value per pixel. See [API](docs/api.md).
+
+## Output
+
+Vectoriser quantises colour and alpha, labels every visible pixel, merges matching horizontal runs vertically, and writes each label as an SVG path. It does not discard small visible regions, so the path field remains gapless at source-pixel resolution.
+
+The result is a pixel-derived vector reconstruction. It is not a semantic redraw into a small number of Bézier shapes. Photographs and large images can produce large SVG files.
+
+## Project layout
+
+```text
+src/       shared core, CLI, browser app, worker and build tools
+web/       authored HTML, CSS, logo and favicon
+tests/     Bun tests
+docs/      implementation documentation
+site/      generated GitHub Pages output
+dist/      generated package and CLI output
+```
+
+## Documentation
+
+- [API](docs/api.md)
+- [CLI](docs/cli.md)
+- [Design](docs/design.md)
+- [Web app](docs/web.md)
+
+## Author
+
+Kitty Crow  
+https://kittycrow.dev
 
 ## Licence
 
-MIT © Kitty Crow
+[MIT](LICENSE)
