@@ -1,0 +1,26 @@
+{
+  "name": "@kitty-crow/vectoriser",
+  "version": "0.1.0",
+  "description": "Gapless PNG to SVG vectorisation for Bun and the browser.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Kitty Crow <kitty@kittycrow.dev> (https://kittycrow.dev)",
+  "repository": "github:kitty-crow/vectoriser",
+  "homepage": "https://kitty-crow.github.io/vectoriser/",
+  "bin": { "vectoriser": "./dist/cli.js" },
+  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },
+  "files": ["dist", "README.md", "LICENSE"],
+  "scripts": {
+    "clean": "rm -rf dist site",
+    "build": "bun run clean && bun run build:lib && bun run build:cli && bun run build:web",
+    "build:lib": "bun build src/index.ts --outdir dist --target bun --format esm && bunx tsc --emitDeclarationOnly",
+    "build:cli": "bun build src/cli.ts --outdir dist --target bun --format esm",
+    "build:web": "mkdir -p site && bun build src/web.ts --outdir site --target browser --format esm --minify && cp index.html about.html style.css site/ && touch site/.nojekyll",
+    "check": "bunx tsc --noEmit && bun test",
+    "test": "bun test"
+  },
+  "dependencies": { "pngjs": "^7.0.0" },
+  "devDependencies": { "@types/bun": "latest", "@types/pngjs": "^6.0.5", "typescript": "^5.8.3" },
+  "engines": { "bun": ">=1.2.0" },
+  "keywords": ["png", "svg", "vector", "vectorise", "bun"]
+}
