@@ -96,6 +96,9 @@ run.addEventListener("click", () => { void process(); });
 zip.addEventListener("click", () => {
   const encoder = new TextEncoder();
   const files = items.flatMap(item => item.result ? [{ name: nameOf(item.file), data: encoder.encode(item.result.svg) }] : []);
-  save("vectorised-svg.zip", new Blob([storeZip(files)], { type: "application/zip" }));
+  const bytes = storeZip(files);
+  const copy = new Uint8Array(bytes.byteLength);
+  copy.set(bytes);
+  save("vectorised-svg.zip", new Blob([copy.buffer], { type: "application/zip" }));
 });
 render();

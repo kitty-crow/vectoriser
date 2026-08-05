@@ -1,30 +1,45 @@
 name: Check and deploy
+
 on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
+
 permissions:
   contents: read
   pages: write
   id-token: write
+
 concurrency:
   group: pages
   cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: oven-sh/setup-bun@v2
+      - name: Checkout
+        uses: actions/checkout@v6
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
         with:
-          bun-version: latest
-      - run: bun install
-      - run: bun run check
-      - run: bun run build
-      - uses: actions/upload-pages-artifact@v3
+          bun-version: 1.3.14
+      - name: Install
+        run: bun install
+      - name: Check
+        run: bun run check
+      - name: Build
+        run: bun run build
+      - name: Set up Pages
         if: github.event_name == 'push'
+        uses: actions/configure-pages@v5
+      - name: Upload site
+        if: github.event_name == 'push'
+        uses: actions/upload-pages-artifact@v4
         with:
           path: site
+
   deploy:
     if: github.event_name == 'push'
     needs: build
@@ -33,5 +48,6 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - id: deployment
+      - name: Deploy
+        id: deployment
         uses: actions/deploy-pages@v4
