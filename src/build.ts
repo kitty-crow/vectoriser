@@ -62,6 +62,6 @@ await chmod(join(dist, "cli.js"), 0o755);
 await writeFile(join(site, ".nojekyll"), "", "utf8");
 await writeFile(
   join(site, "404.html"),
-  '<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5f6fb"><title>Not found · Vectoriser</title><script src="./assets/boot.js"></script><link rel="icon" href="./favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="./style.css"></head><body><main class="main"><section class="panel empty"><h1>Page not found</h1><a class="button button--primary" href="./">Open Vectoriser</a></section></main></body></html>',
+  '<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5f6fb"><title>Not found · Vectoriser</title><script src="./assets/boot.js"></script><link rel="icon" href="./favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="./styles.css"></head><body><main class="main"><section class="panel empty"><h1>Page not found</h1><a class="button button--primary" href="./">Open Vectoriser</a></section></main></body></html>',
   "utf8"
 );
