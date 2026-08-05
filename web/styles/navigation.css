@@ -1,0 +1,19 @@
+.nav {
+    display: flex;
+    justify-content: center;
+    gap: 0.2rem;
+
+    & a {
+        padding: 0.52rem 0.75rem;
+        border-radius: 999px;
+        color: var(--muted);
+        font-size: 0.86rem;
+        font-weight: 750;
+
+        &:hover,
+        &[aria-current="page"] {
+            background: var(--violet-soft);
+            color: var(--violet);
+        }
+    }
+}

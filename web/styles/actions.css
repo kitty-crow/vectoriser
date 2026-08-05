@@ -1,0 +1,46 @@
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.55rem;
+    margin-top: 1rem;
+}
+
+.button {
+    display: inline-flex;
+    min-height: 2.55rem;
+    align-items: center;
+    justify-content: center;
+    padding: 0.62rem 0.86rem;
+    border: 1px solid transparent;
+    border-radius: 0.75rem;
+    font-weight: 850;
+
+    &.button--primary {
+        background: var(--mint);
+        color: #071711;
+    }
+
+    &.button--secondary {
+        border-color: var(--border);
+        background: var(--surface);
+        color: var(--violet);
+    }
+
+    &.button--quiet {
+        border-color: var(--border);
+        background: var(--surface-2);
+        color: var(--text);
+    }
+
+    &.button--small {
+        min-height: 2rem;
+        padding: 0.4rem 0.58rem;
+        font-size: 0.75rem;
+    }
+
+    &:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+    }
+}

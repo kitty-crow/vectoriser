@@ -32,6 +32,8 @@ The Pages app supports:
 
 Authored browser logic lives in `src/`. `src/build.ts` generates the JavaScript in `site/assets`; generated files are not committed.
 
+CSS is authored under `web/styles/`, split by concern and written with native nesting. `web/styles.css` is the import index. Behavioural TypeScript does not inject authored CSS.
+
 ## CLI
 
 One file:
@@ -102,12 +104,13 @@ bun src/version.ts check
 ## Project layout
 
 ```text
-src/       shared core, CLI, browser app, worker and build tools
-web/       authored HTML, CSS, logo and favicon
-tests/     Bun tests
-docs/      implementation documentation
-site/      generated GitHub Pages output
-dist/      generated package and CLI output
+src/           shared core, CLI, browser app, worker and build tools
+web/           authored HTML, stylesheet index, logo and favicon
+web/styles/    concern-separated native CSS
+tests/         Bun tests
+docs/          implementation documentation
+site/          generated GitHub Pages output
+dist/          generated package and CLI output
 ```
 
 ## Documentation

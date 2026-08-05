@@ -1,0 +1,16 @@
+.footer {
+    width: min(calc(100% - 2rem), var(--content));
+    margin: auto;
+    padding: 1.5rem 0 2.5rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    color: var(--muted);
+    font-size: 0.82rem;
+
+    & a {
+        color: var(--violet);
+        font-weight: 750;
+    }
+}
