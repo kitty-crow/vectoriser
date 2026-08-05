@@ -18,7 +18,7 @@ const value = (name: string): number | undefined => {
   if (!Number.isFinite(parsed)) throw new Error(`${name} must be numeric.`);
   return parsed;
 };
-const png = PNG.sync.read(await Bun.file(input).arrayBuffer());
+const png = PNG.sync.read(Buffer.from(await Bun.file(input).arrayBuffer()));
 const cliOptions: { -readonly [K in keyof Options]: Options[K] } = { title: input.split(/[\\/]/).pop() ?? "Vectorised image" };
 for (const [flag, key] of [["--colours", "colours"], ["--alpha-levels", "alphaLevels"], ["--threshold", "alphaThreshold"], ["--iterations", "iterations"], ["--seed", "seed"]] as const) {
   const parsed = value(flag);
