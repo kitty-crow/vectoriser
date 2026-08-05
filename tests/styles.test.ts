@@ -17,12 +17,11 @@ const styles = [
   "actions.css",
   "files.css",
   "footer.css",
-  "kofi.css",
   "pages.css",
   "responsive.css"
 ] as const;
 
-test("keeps CSS split by concern", async () => {
+test("keeps project CSS split by concern", async () => {
   const source = await Bun.file(index).text();
   expect(source.split("\n").filter(Boolean)).toHaveLength(styles.length);
 
@@ -32,24 +31,32 @@ test("keeps CSS split by concern", async () => {
   }
 
   expect(await Bun.file(join(root, "web", "style.css")).exists()).toBe(false);
+  expect(await Bun.file(join(root, "web", "styles", "kofi.css")).exists()).toBe(false);
+  expect(await Bun.file(join(root, "vendor", "pages", "web", "styles", "kofi.css")).exists()).toBe(true);
 });
 
-test("keeps authored CSS out of TypeScript", async () => {
-  const theme = await Bun.file(join(root, "src", "theme.ts")).text();
-  expect(theme).not.toContain("kofiCss");
-  expect(theme).not.toContain("createElement(\"style\")");
+test("uses the shared runtime instead of local duplicates", async () => {
+  for (const name of ["boot.ts", "theme.ts", "ver.ts", "readme.ts"]) {
+    expect(await Bun.file(join(root, "src", name)).exists()).toBe(false);
+  }
 });
 
-test("uses the stylesheet index on every page", async () => {
+test("uses template injection markers on every page", async () => {
   const pages = [
     join(root, "web", "index.html"),
     join(root, "web", "about", "index.html"),
-    join(root, "web", "readme", "index.html")
+    join(root, "web", "readme", "index.html"),
+    join(root, "web", "404.html")
   ];
 
   for (const page of pages) {
     const html = await Bun.file(page).text();
     expect(html).toContain("styles.css");
-    expect(html).not.toContain("style.css");
+    expect(html).toContain("<!-- pages:head -->");
+    expect(html).toContain("<!-- pages:body -->");
+    expect(html).not.toContain("assets/theme.js");
+    expect(html).not.toContain("assets/ver.js");
+    expect(html).not.toContain("assets/readme.js");
+    expect(html).not.toContain("assets/boot.js");
   }
 });

@@ -13,4 +13,18 @@
         color: var(--violet);
         font-weight: 750;
     }
+
+    & .pages-kofi-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+
+        & > img {
+            display: block;
+            width: 1.05rem;
+            height: 1.05rem;
+            flex: 0 0 auto;
+            object-fit: contain;
+        }
+    }
 }

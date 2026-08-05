@@ -5,6 +5,7 @@ Strict TypeScript PNG-to-SVG vectorisation for Bun and the browser. Output is ma
 ## Install
 
 ```bash
+git submodule update --init --recursive
 bun install
 bun run check
 bun run build
@@ -30,9 +31,11 @@ The Pages app supports:
 - local browser processing
 - operating-system theme detection with a saved override
 
-Authored browser logic lives in `src/`. `src/build.ts` generates the JavaScript in `site/assets`; generated files are not committed.
+Authored browser logic lives in `src/`. `src/build.ts` generates the application JavaScript in `site/assets`; generated files are not committed.
 
-CSS is authored under `web/styles/`, split by concern and written with native nesting. `web/styles.css` is the import index. Behavioural TypeScript does not inject authored CSS.
+GitHub Pages structure, route compilation, theme state, Ko-fi behaviour, README rendering and version loading come from the pinned `vendor/pages` submodule. Project markup, branding and application CSS remain local.
+
+CSS is authored under `web/styles/`, split by concern and written with native nesting. `web/styles.css` is the project index. Shared Ko-fi layout is selected from the Pages dependency during the site build.
 
 ## CLI
 
@@ -93,7 +96,7 @@ The result is a pixel-derived vector reconstruction. It is not a semantic redraw
 
 ## Versioning
 
-`package.json` and `version.json` must contain the same semantic version. The site footer reads `version.json` at runtime.
+`package.json` and `version.json` must contain the same semantic version. The shared Pages runtime reads `version.json` for the site footer.
 
 Run the **Chore version** workflow to increment patch, minor or major. The workflow checks, builds, commits, tags and deploys the selected version.
 
@@ -104,9 +107,10 @@ bun src/version.ts check
 ## Project layout
 
 ```text
-src/           shared core, CLI, browser app, worker and build tools
-web/           authored HTML, stylesheet index, logo and favicon
-web/styles/    concern-separated native CSS
+src/           vectoriser core, CLI, browser app, worker and build entry
+web/           authored project HTML, stylesheet index, logo and favicon
+web/styles/    project-specific concern-separated native CSS
+vendor/pages/  pinned shared GitHub Pages dependency
 tests/         Bun tests
 docs/          implementation documentation
 site/          generated GitHub Pages output
