@@ -13,6 +13,7 @@ export interface Options {
   readonly seed?: number;
   readonly title?: string;
   readonly precision?: number;
+  readonly crop?: boolean;
 }
 
 export interface Result {
@@ -35,4 +36,5 @@ export interface Config {
   readonly seed: number;
   readonly title: string;
   readonly precision: number;
+  readonly crop: boolean;
 }

@@ -13,5 +13,6 @@ export const normalise = (options: Options = {}): Config => ({
   iterations: integer(options.iterations, 18, 1, 100),
   seed: integer(options.seed, 42, 0, 0x7fffffff),
   title: options.title?.trim() || "Vectorised image",
-  precision: integer(options.precision, 4, 0, 6)
+  precision: integer(options.precision, 4, 0, 6),
+  crop: options.crop ?? true
 });
