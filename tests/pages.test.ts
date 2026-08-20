@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { check, load } from "../vendor/pages/src/index.ts";
 
 const root = join(import.meta.dir, "..");
-const pin = "7f8266bfa146476784a4435ca5f8d8fac29c223e";
+const pin = "b0e7a32e71d2fe1092bb78773f816139f4f10cbb";
 
 test("pins the shared Pages template as a submodule", async () => {
   const modules = await Bun.file(join(root, ".gitmodules")).text();
